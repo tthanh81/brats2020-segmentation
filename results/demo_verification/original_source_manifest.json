@@ -1,0 +1,50 @@
+[
+  {
+    "file": "03-original.ipynb",
+    "sha256": "fc35c28107d531c315cb9306f1424598c0f498583bff929e8d4fc21d319b2bcf",
+    "cells": 52,
+    "archived_privately": true
+  },
+  {
+    "file": "05-original.ipynb",
+    "sha256": "c283a206bced44bf5af07655fac582c2e3b029e8b93882293f8f7db9f679cd86",
+    "cells": 17,
+    "archived_privately": true
+  },
+  {
+    "file": "06-original.ipynb",
+    "sha256": "666e12e5509a558401a452a4a0dc469cd59d6c6f03231e93f41e553d33582ae6",
+    "cells": 37,
+    "archived_privately": true
+  },
+  {
+    "file": "07-original.ipynb",
+    "sha256": "f9931bedac1fc19b17eabe6d6c8ff53cf53e04c0ae863aaf7eb0d13ab261aad0",
+    "cells": 38,
+    "archived_privately": true
+  },
+  {
+    "file": "08-original.ipynb",
+    "sha256": "1c9eb6b36e58927832a44aab773df5e5ed34b5d568d5f0c2a4bdbe0119244208",
+    "cells": 68,
+    "archived_privately": true
+  },
+  {
+    "file": "09-original.ipynb",
+    "sha256": "aa558c157e6ace9c8acc48a9dddda76cfa2cdbce8fbff2ed8c488eaa40f5f388",
+    "cells": 51,
+    "archived_privately": true
+  },
+  {
+    "file": "10-original.ipynb",
+    "sha256": "6a13ecc1c16c725b382428108ac81bfb544873e3d33eced32af67bd173b71cc5",
+    "cells": 14,
+    "archived_privately": true
+  },
+  {
+    "file": "11-swin-unetr-training.original.ipynb",
+    "sha256": "c848ae0a459ba50fc537ee63bff5688a131d6901f9c0ab22bee82a638a35e5f3",
+    "cells": 11,
+    "archived_privately": true
+  }
+]

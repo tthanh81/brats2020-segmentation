@@ -1,5 +1,17 @@
 # BraTS2020 Brain Tumor Segmentation - 3D U-Net and Swin UNETR
 
+## Runnable report/demo package
+
+See [Vietnamese setup and presentation guide](docs/DEMO_VI.md). `brats.py` provides
+explicit train/evaluate commands and fixed-M6 single-case inference; `app.py`
+provides a local Streamlit interface. MRI labels are optional for inference and
+never enter the model. The M6 checkpoint is SHA256-verified before loading.
+
+The new CLI is post-experiment orchestration, not the source of the historical
+numbers below. It has not rerun the seven full training experiments. Original
+Kaggle notebooks were recovered into a separate private asset archive. No weights
+or MRI volumes are committed here. See [verification records](results/demo_verification/README.md).
+
 **Research code and documented results** for multimodal 3D MRI brain tumor segmentation with PyTorch and MONAI. This repository began as a 3D U-Net baseline and was extended to seven evaluated configurations (M1, M2, M3, M4a, M4b, M5, M6). All comparisons below use a fixed **internal** validation split; M6 alone was selected for the final test of the current comparison workflow.
 
 > **Release status (2026-11):** M1–M6 experiments and their internal validation comparisons are complete, and the **frozen M6** checkpoint was evaluated on all 56 internal test subjects. The newly added notebooks 06–11 are **review-only research summaries**, not fully executable end-to-end training notebooks. Some original training/analysis scripts are archived separately in Kaggle and the research preparation archive; the complete M1–M6 workflow has **not** been independently reproduced from this refactored GitHub branch alone.
