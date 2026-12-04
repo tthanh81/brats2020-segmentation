@@ -57,7 +57,7 @@ python -m streamlit run app.py --server.address 127.0.0.1 --browser.gatherUsageS
 
 Trên Windows cũng có thể chạy `start_demo.bat`. Mở địa chỉ localhost mà Streamlit in ra. Đây là ứng dụng chạy trên máy khởi động Python, không phải một website đã triển khai công khai.
 
-Chọn thư mục ca mẫu hoặc tải lên bốn NIfTI (và tùy chọn nhãn). Chọn “Chạy phân đoạn”, chờ xử lý rồi chuyển lát cắt và modality hiển thị. Mô hình luôn nhận đủ bốn kênh, dù giao diện chỉ hiển thị một modality. Thay đầu vào sẽ xóa kết quả cũ để tránh trình bày nhầm.
+Chọn thư mục ca mẫu hoặc tải lên bốn NIfTI (và tùy chọn nhãn). Chọn “Chạy phân đoạn”, chờ xử lý. Giao diện hiển thị đồng thời T1, T1ce, T2 và FLAIR trên cùng một lát cắt; phía dưới là dự đoán và ground truth nếu có, chồng màu trên nền FLAIR. Một thanh trượt điều khiển đồng bộ tất cả các hình. Chuyển trục hoặc lát cắt chỉ vẽ lại kết quả đã lưu, không suy luận lại. Thay đầu vào sẽ xóa kết quả cũ để tránh trình bày nhầm.
 
 Nếu có nhãn, Dice được tính trên toàn bộ volume 3D. Nếu không có nhãn, giao diện không tính Dice và không gọi dự đoán là ground truth. Có thể tải ZIP gồm `prediction.nii.gz`, `summary.json`, `comparison.png`.
 

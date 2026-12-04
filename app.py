@@ -10,7 +10,7 @@ import streamlit as st
 
 from src.inference.case import load_case_folder
 from src.inference.predict import load_m6, predict_case, save_prediction, sha256
-from src.inference.visualize import slice_figure
+from src.inference.visualize import slice_figure, multimodal_figure
 
 st.set_page_config(page_title='Phân đoạn u não MRI', page_icon='🧠', layout='wide')
 st.title('Phân đoạn u não trên MRI đa mô thức')
@@ -78,16 +78,23 @@ if st.button('Chạy phân đoạn', type='primary'):
     except Exception as exc:
         st.error(str(exc))
 
-if 'result' in st.session_state:
+
+@st.fragment
+def render_result():
+    """Slice controls redraw stored arrays without rerunning the inference block."""
     case, prediction, summary, zipped = st.session_state['result']
     st.success(f'Đã phân đoạn {case.subject_id} · {summary["inference_seconds"]:.1f} giây · {summary["device"]}')
-    col1, col2 = st.columns(2)
-    axis_name = col1.selectbox('Mặt phẳng theo trục dữ liệu', ['Trục 2', 'Trục 1', 'Trục 0'])
+    view_key = hashlib.sha256(st.session_state['input_signature'].encode()).hexdigest()[:16]
+    axis_name = st.selectbox('Mặt phẳng theo trục dữ liệu', ['Trục 2', 'Trục 1', 'Trục 0'], key=f'view_axis_{view_key}')
     axis = int(axis_name[-1])
-    modality = col2.selectbox('MRI hiển thị', ['FLAIR', 'T1', 'T1ce', 'T2'])
-    modality_idx = {'T1': 0, 'T1ce': 1, 'T2': 2, 'FLAIR': 3}[modality]
-    index = st.slider('Lát cắt', 0, case.reference.shape[axis] - 1, case.reference.shape[axis] // 2)
-    st.pyplot(slice_figure(case, prediction, axis, index, modality_idx))
+    areas = (prediction > 0).sum(dim=tuple(i for i in range(3) if i != axis))
+    default_index = int(areas.argmax()) if bool(areas.any()) else case.reference.shape[axis] // 2
+    index = st.slider('Lát cắt', 0, case.reference.shape[axis] - 1, default_index, key=f'view_slice_{view_key}_{axis}')
+    st.caption('Chuyển trục hoặc lát cắt chỉ cập nhật hình từ kết quả đã lưu; không chạy lại mô hình.')
+    st.subheader('Bốn MRI đầu vào — cùng một lát cắt')
+    st.pyplot(multimodal_figure(case, axis, index))
+    st.subheader('Kết quả phân đoạn trên nền FLAIR')
+    st.pyplot(slice_figure(case, prediction, axis, index, modality=3, show_mri=False))
     st.caption('NCR/NET: đỏ · ED: xanh · ET: vàng. Ảnh hiển thị theo trục voxel, không dùng để kết luận định hướng giải phẫu.')
     if 'dice' in summary:
         cols = st.columns(4)
@@ -98,3 +105,7 @@ if 'result' in st.session_state:
         st.info('Ca này không dùng nhãn tham chiếu: hiển thị dự đoán, không tính Dice.')
     st.download_button('Tải mask, hình và thông tin kết quả', zipped, file_name=f'{case.subject_id}_prediction.zip', mime='application/zip')
     st.caption('Mask xuất ra dùng nhãn BraTS gốc 0, 1, 2, 4. Dự đoán không phải ground truth.')
+
+
+if 'result' in st.session_state:
+    render_result()

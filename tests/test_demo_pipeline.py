@@ -124,3 +124,54 @@ def test_streamlit_missing_files_error():
     app.button[0].click().run(timeout=30)
     assert not app.exception
     assert any('Thiếu volume T1' in x.value for x in app.error)
+
+
+def test_four_modalities_share_slice(case_dir):
+    from src.inference.visualize import multimodal_figure
+    case = load_case_folder(case_dir)
+    for axis in (0, 1, 2):
+        fig = multimodal_figure(case, axis=axis, index=17)
+        assert [ax.get_title() for ax in fig.axes] == ['T1', 'T1ce', 'T2', 'FLAIR']
+        for channel, ax in enumerate(fig.axes):
+            expected = np.rot90(np.take(np.asarray(case.image[channel]), 17, axis=axis))
+            np.testing.assert_array_equal(np.asarray(ax.images[0].get_array()), expected)
+
+
+def test_view_controls_never_repeat_inference(case_dir, monkeypatch):
+    from streamlit.testing.v1 import AppTest
+    import streamlit as st
+    import src.inference.predict as inference
+    calls = {'load': 0, 'predict': 0}
+
+    def fake_load(*args, **kwargs):
+        calls['load'] += 1
+        return object(), torch.device('cpu')
+
+    def fake_predict(model, case, device):
+        calls['predict'] += 1
+        return torch.zeros(case.reference.shape, dtype=torch.uint8), .1
+
+    monkeypatch.setattr(inference, 'load_m6', fake_load)
+    monkeypatch.setattr(inference, 'predict_case', fake_predict)
+    st.cache_resource.clear()
+    root = Path(__file__).resolve().parents[1]
+    monkeypatch.chdir(case_dir)
+    app = AppTest.from_file(str(root / 'app.py')).run(timeout=30)
+    app.text_input[1].set_value(str(case_dir)).run(timeout=30)
+    app.button[0].click().run(timeout=30)
+    assert not app.exception and not app.error
+    assert calls == {'load': 1, 'predict': 1}
+    assert [x.value for x in app.subheader] == [
+        'Bốn MRI đầu vào — cùng một lát cắt', 'Kết quả phân đoạn trên nền FLAIR'
+    ]
+    app.slider[0].set_value(12).run(timeout=30)
+    assert not app.exception
+    axis_control = next(box for box in app.selectbox if box.label == 'Mặt phẳng theo trục dữ liệu')
+    axis_control.select('Trục 1').run(timeout=30)
+    assert not app.exception
+    assert calls == {'load': 1, 'predict': 1}
+    assert len(app.metric) == 4
+    app.checkbox[0].uncheck().run(timeout=30)
+    assert not app.metric
+    assert calls['predict'] == 1
+    st.cache_resource.clear()
