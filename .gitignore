@@ -19,3 +19,5 @@ checkpoints/
 *.pth
 *.pt
 *.ckpt
+.pytest_cache/
+research_archive/

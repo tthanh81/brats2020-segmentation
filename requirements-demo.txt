@@ -1,0 +1,6 @@
+# Install the appropriate CPU/CUDA PyTorch build first.
+-r requirements.txt
+monai==1.6.1
+einops==0.8.2
+streamlit>=1.40,<2
+kagglehub>=1,<2
