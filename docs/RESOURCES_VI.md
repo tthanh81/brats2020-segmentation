@@ -13,6 +13,7 @@
 | Đọc ảnh, chuẩn hóa, lấy patch | [src/data](../src/data/), [case.py](../src/inference/case.py) | Kiểm tra hình học, chuẩn hóa riêng mô thức, ghép kênh |
 | Suy luận và xuất mask | [predict.py](../src/inference/predict.py), [brats.py](../brats.py) | ROI 96³, overlap 0,25, Gaussian blending, nhãn xuất 0/1/2/4 |
 | Giao diện minh họa | [app.py](../app.py) | Bốn NIfTI cùng bệnh nhân; Ground truth tùy chọn |
+| Xem kết quả đã xuất | [SAVED_RESULTS_VI.md](SAVED_RESULTS_VI.md), [danh mục](../resources/saved_results.json) | Chọn một trong 56 ca test; tải từng ca, không suy luận lại; 125 ca không nhãn đang chờ gói kết quả |
 | Kết quả validation M1–M6 | [Bảng tổng hợp](../results/m1_m6_summary/validation_seven_model_means_summary.csv) | Bản chép từ output đã xác minh, không phải tệp xuất nguyên byte |
 | Kết quả test gốc M6 | [JSON tổng hợp](../results/m1_m6_summary/m6_final_test_public_summary.json) | Mean Dice 0,8014070769174865, trên 56 ca nội bộ |
 | Lịch sử huấn luyện M6 | [CSV](../results/demo_verification/m6_training_history.csv) | Bản sao theo byte; validation chỉ có epoch 15 và 20 |

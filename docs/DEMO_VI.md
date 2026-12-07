@@ -1,5 +1,9 @@
 # Chạy ứng dụng phân đoạn MRI BraTS2020
 
+## Xem nhanh kết quả đã xuất
+
+Ứng dụng có thêm chế độ **Xem kết quả có sẵn**: chọn bệnh nhân để mở MRI/mask, không cần trọng số hoặc GPU. Xem [hướng dẫn riêng](SAVED_RESULTS_VI.md) về danh sách 56 ca test, bộ nhớ đệm, mở ZIP/thư mục và trạng thái 125 ca không nhãn. Các bước bên dưới dành cho **Chạy MRI mới**.
+
 Ứng dụng dùng M6 Swin UNETR epoch 20 đã huấn luyện. Không cần huấn luyện lại. Cần ba thành phần: **mã ứng dụng**, **trọng số `best.pt`** và **bốn MRI NIfTI của cùng một bệnh nhân**.
 
 ## 1. Lấy mã và cài môi trường

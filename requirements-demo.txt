@@ -4,3 +4,4 @@ monai==1.6.1
 einops==0.8.2
 streamlit>=1.40,<2
 kagglehub>=1,<2
+gdown>=6.5,<7
