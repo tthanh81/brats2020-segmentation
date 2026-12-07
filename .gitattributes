@@ -1,0 +1,2 @@
+# Preserve the byte-exact CSV exported from Kaggle (CRLF line endings).
+results/demo_verification/m6_training_history.csv -text whitespace=cr-at-eol

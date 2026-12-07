@@ -1,8 +1,18 @@
 # Phân đoạn u não trên BraTS2020 bằng 3D U-Net và Swin UNETR
 
+## Chạy ứng dụng minh họa M6
+
+Bản demo đã được tích hợp vào **nhánh `main`**. Điểm bắt đầu là [hướng dẫn chạy từng bước](docs/DEMO_VI.md) và [bản đồ tài nguyên dự án](docs/RESOURCES_VI.md).
+
+- `app.py`: giao diện Streamlit nhận bốn MRI NIfTI, hiển thị dự đoán và Ground truth nếu có.
+- `brats.py`: kiểm tra trọng số, suy luận một ca, và các lệnh huấn luyện/đánh giá chủ động.
+- Tải **[trọng số M6 epoch 20](https://github.com/tthanh81/brats2020-segmentation/releases/tag/m6-demo-v1)** bằng `python scripts/prepare_demo.py --checkpoint-only`; không cần quyền Kaggle riêng tư để lấy trọng số. Mã nạp kiểm tra SHA256.
+- Mã CLI được đóng gói sau thực nghiệm. Các lệnh huấn luyện không phải bản thực thi lịch sử đã sinh mọi số liệu trong báo cáo.
+
+
 **Mã nguồn nghiên cứu và kết quả thực nghiệm** cho bài toán phân đoạn u não trên ảnh MRI 3D đa mô thức bằng PyTorch và MONAI. Dự án bắt đầu từ mô hình cơ sở 3D U-Net, sau đó mở rộng thành bảy cấu hình được đánh giá: M1, M2, M3, M4a, M4b, M5 và M6. Các phép so sánh dưới đây sử dụng một tập validation **nội bộ** cố định; chỉ M6 được chọn để đánh giá test cuối cùng trong quy trình so sánh hiện tại.
 
-> **Tình trạng công bố mã nguồn (tháng 11/2026):** Các thực nghiệm M1–M6 và phần so sánh trên validation nội bộ đã hoàn tất. Checkpoint **M6 đã cố định** được đánh giá trên đủ 56 bệnh nhân thuộc tập test nội bộ. Các notebook 06–11 mới bổ sung là **bản tổng hợp để đọc và đối chiếu**, chưa phải notebook có thể chạy toàn bộ quy trình huấn luyện từ đầu đến cuối. Một số mã huấn luyện và phân tích gốc được lưu riêng trên Kaggle và trong kho lưu trữ chuẩn bị nghiên cứu; toàn bộ quy trình M1–M6 **chưa được tái lập độc lập chỉ từ nhánh GitHub đã tái cấu trúc này**.
+> **Tình trạng công bố mã nguồn (tháng 11/2026):** Các thực nghiệm M1–M6 và phần so sánh trên validation nội bộ đã hoàn tất. Checkpoint **M6 đã cố định** được đánh giá trên đủ 56 bệnh nhân thuộc tập test nội bộ. Các notebook 06–11 mới bổ sung là **bản tổng hợp để đọc và đối chiếu**, chưa phải notebook có thể chạy toàn bộ quy trình huấn luyện từ đầu đến cuối. Source của tám notebook lịch sử có bản công khai đã bỏ output/metadata trong [Release M6 demo v1](https://github.com/tthanh81/brats2020-segmentation/releases/tag/m6-demo-v1); toàn bộ quy trình M1–M6 **chưa được tái lập độc lập chỉ từ nhánh GitHub đã tái cấu trúc này**.
 >
 > **Lưu ý về tập test:** Các ca test nội bộ được tách từ tập huấn luyện có nhãn của BraTS2020, không phải tập test chính thức của cuộc thi BraTS. Repository đã có kết quả test lịch sử của các thực nghiệm trước. Vì vậy, **không được mô tả tập test này là chưa từng được truy cập trong toàn bộ lịch sử dự án**.
 
@@ -75,20 +85,22 @@ Các khoảng tin cậy trên biểu diễn độ bất định của **chỉ s�
 | `results/m1_m6_summary/` | Các bảng và tệp tổng hợp kết quả công khai |
 | `tests/` | Kiểm tra nhanh bằng dữ liệu tổng hợp trên CPU |
 | `docs/` | Tổng quan nghiên cứu và tài liệu lịch sử |
-| `requirements.txt` | Các thư viện Python cần thiết |
+| `requirements.txt` | Thư viện dùng chung |
+| `requirements-demo.txt`, `app.py`, `brats.py` | Môi trường demo và điểm chạy ứng dụng |
+| `docs/DEMO_VI.md`, `docs/RESOURCES_VI.md` | Hướng dẫn thực hiện và bản đồ toàn bộ tài nguyên |
 
 ### Phạm vi có thể tái lập từ mã nguồn hiện có
 
 - Pipeline cơ sở và các module trước đây được giữ trong lịch sử commit, bao gồm commit mã nguồn thực nghiệm đã cố định `79a95a08f11694278114a89348cf8303a1e39d67`, thuộc nhánh `experiment/unet3d-optimization`.
 - Các module bổ sung cho M4a, M4b và Swin UNETR đã vượt qua **kiểm tra nhanh bằng dữ liệu tổng hợp trên CPU** với Python 3.13.15, PyTorch 2.11.0+cpu và MONAI 1.6.1. Những kiểm tra này xác nhận một số hành vi cụ thể: hình học của bộ lấy mẫu, bước lan truyền thuận/ngược của hàm mất mát và số tham số Swin UNETR; chúng **không xác nhận khả năng tái lập toàn bộ thực nghiệm**.
 - Các notebook từ `06-...` đến `11-...` chủ yếu dùng để giải thích và đối chiếu. Những đường dẫn `original_notebooks/` hoặc `scripts/historical_cells/` được nhắc bên trong chúng thuộc **kho lưu trữ chuẩn bị nghiên cứu riêng**, không phải các thư mục đi kèm repository công khai này.
-- Mã thực thi lịch sử đầy đủ của M1–M6, các tệp phân tích nguồn trên Kaggle và trọng số đã huấn luyện vẫn được lưu trong các bản sao lưu của dự án. Người khác không mặc nhiên có quyền truy cập các Dataset Kaggle riêng tư. Vì vậy, chỉ riêng repository này hiện chưa tạo thành một bộ mã hoàn chỉnh để tái lập toàn bộ nghiên cứu từ đầu.
+- Tám notebook thực thi lịch sử có bản source công khai tại Release; các bản gốc nguyên byte, tệp phân tích đầy đủ và trọng số huấn luyện khác còn được lưu trong bản sao dự án. Riêng M6 dùng demo tải công khai từ GitHub Releases. Người khác không mặc nhiên có quyền truy cập các Dataset Kaggle riêng tư. Vì vậy, chỉ riêng repository này hiện chưa tạo thành một bộ mã hoàn chỉnh để tái lập toàn bộ nghiên cứu từ đầu.
 
 **Không dùng `Run All` trên các notebook đối chiếu để thử huấn luyện lại.** Việc cập nhật repository không yêu cầu đánh giá lại tập test cuối cùng gồm 56 bệnh nhân.
 
 ## 5. Checkpoint, dữ liệu và tính minh bạch của nghiên cứu
 
-- Bản công bố này **không bao gồm** các checkpoint dung lượng lớn (`.pt`, `.pth`, `.ckpt`), volume MRI (`.nii`, `.nii.gz`), thông tin xác thực riêng tư và các bảng kết quả theo bệnh nhân.
+- Lịch sử Git không chứa checkpoint dung lượng lớn, MRI hoặc thông tin xác thực. **Trọng số M6 dùng demo được cung cấp qua [GitHub Releases](https://github.com/tthanh81/brats2020-segmentation/releases/tag/m6-demo-v1)**. Dữ liệu MRI tải từ nguồn BraTS/Kaggle; bộ 56 gói dự đoán có liên kết trong [bản đồ tài nguyên](docs/RESOURCES_VI.md).
 - Mã định danh Kaggle Dataset và các bản ghi SHA256 được cung cấp khi có để truy xuất nguồn gốc và kiểm tra tính toàn vẹn. Dataset riêng tư yêu cầu quyền truy cập của chủ sở hữu.
 - Kết quả trên 55 bệnh nhân validation được dùng để so sánh M1–M6 và chọn checkpoint trước khi cố định. **Không dùng kết quả test để thay đổi lựa chọn đó.**
 - Commit mã nguồn thực nghiệm và commit tái cấu trúc sau đó có vai trò khác nhau: một bên ghi nhận nguồn thực thi lịch sử, bên còn lại tổ chức lại mã và tài liệu. Không trình bày các module mới như thể chúng đã được sử dụng nguyên trạng trong mọi lần huấn luyện trước đây.
