@@ -8,18 +8,23 @@ import zipfile
 
 import streamlit as st
 
-from src.inference.case import load_case_folder
-from src.inference.predict import load_m6, predict_case, save_prediction, sha256
 from src.inference.visualize import slice_figure, multimodal_figure
 
 st.set_page_config(page_title='Phân đoạn u não MRI', page_icon='🧠', layout='wide')
 st.title('Phân đoạn u não trên MRI đa mô thức')
 st.caption('Swin UNETR · BraTS2020 · T1 / T1ce / T2 / FLAIR')
+mode = st.sidebar.radio('Chế độ', ['Xem kết quả có sẵn', 'Chạy MRI mới'])
+if mode == 'Xem kết quả có sẵn':
+    from src.saved_viewer import saved_results_page
+    saved_results_page()
+    st.stop()
+
 st.info('Chọn đủ bốn volume NIfTI của cùng một bệnh nhân. Dùng MRI BraTS đã đồng đăng ký, loại sọ và đưa về độ phân giải 1 mm.')
 
 
 @st.cache_resource(show_spinner=False)
 def cached_model(path, fingerprint, device):
+    from src.inference.predict import load_m6
     return load_m6(path, device)
 
 
@@ -48,6 +53,8 @@ if st.session_state.get('input_signature') != signature:
 
 if st.button('Chạy phân đoạn', type='primary'):
     try:
+        from src.inference.case import load_case_folder
+        from src.inference.predict import predict_case, save_prediction
         with tempfile.TemporaryDirectory(prefix='brats_upload_') as temp:
             case_folder = folder
             if source != 'Thư mục trên máy':

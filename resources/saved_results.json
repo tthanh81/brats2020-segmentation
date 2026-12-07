@@ -1,0 +1,967 @@
+{
+  "description": "56 internal test exports; official validation entries are pending, not predictions.",
+  "source_folder": "https://drive.google.com/drive/folders/1ajj7O_UddBLbOVFSyPiN2nyzvHU6a0GS",
+  "cases": [
+    {
+      "subject_id": "BraTS20_Training_007",
+      "collection": "test",
+      "drive_file_id": "1h95sDOj7G0q0NC8-7KQ8pzvpciZ0p-bC",
+      "size_bytes": 8194776
+    },
+    {
+      "subject_id": "BraTS20_Training_015",
+      "collection": "test",
+      "drive_file_id": "1EtrXG3SM6ivytdDwHkrHbE7dVwx9CFG_",
+      "size_bytes": 9770185
+    },
+    {
+      "subject_id": "BraTS20_Training_016",
+      "collection": "test",
+      "drive_file_id": "1QygAKmc5pvs_oe7Q8PwpHCCEEYWRqGGC",
+      "size_bytes": 8800241
+    },
+    {
+      "subject_id": "BraTS20_Training_017",
+      "collection": "test",
+      "drive_file_id": "10OlJWxjXiLJWrIIdm4Wvp2iiN0cAZcUL",
+      "size_bytes": 9280344
+    },
+    {
+      "subject_id": "BraTS20_Training_023",
+      "collection": "test",
+      "drive_file_id": "13_uw7gUuxfsxDuy9U0h-4-rp0jUG08ck",
+      "size_bytes": 8014956
+    },
+    {
+      "subject_id": "BraTS20_Training_024",
+      "collection": "test",
+      "drive_file_id": "1tEzA2kIxINpjWGq6wFFE9cI5e7TuPyMT",
+      "size_bytes": 9972360
+    },
+    {
+      "subject_id": "BraTS20_Training_032",
+      "collection": "test",
+      "drive_file_id": "1ZWxI3HJX6tOnv_EpR17SRg9wnUEv2NVw",
+      "size_bytes": 7918274
+    },
+    {
+      "subject_id": "BraTS20_Training_035",
+      "collection": "test",
+      "drive_file_id": "1k8vAGRi4xPauY6o5CzJjiEbqgK_1buFt",
+      "size_bytes": 9644866
+    },
+    {
+      "subject_id": "BraTS20_Training_036",
+      "collection": "test",
+      "drive_file_id": "1g8LztY0UzIzKR4-V9Owu-TcGTpVRfysR",
+      "size_bytes": 8308103
+    },
+    {
+      "subject_id": "BraTS20_Training_037",
+      "collection": "test",
+      "drive_file_id": "1lSEMjQhkmZ03J6T6Dlwhyvs9FzK8ogpi",
+      "size_bytes": 8605224
+    },
+    {
+      "subject_id": "BraTS20_Training_042",
+      "collection": "test",
+      "drive_file_id": "1aEZJ-Vtp8Yf1rpizZCBZn6rdQlcL9GvC",
+      "size_bytes": 8793001
+    },
+    {
+      "subject_id": "BraTS20_Training_044",
+      "collection": "test",
+      "drive_file_id": "19vfEDb34EWwUgyv5UpGJ-iTpM6ffkVYz",
+      "size_bytes": 9579667
+    },
+    {
+      "subject_id": "BraTS20_Training_050",
+      "collection": "test",
+      "drive_file_id": "1N0ltG-9kNaeikB2rulnOhMP43dBCghUQ",
+      "size_bytes": 9720203
+    },
+    {
+      "subject_id": "BraTS20_Training_058",
+      "collection": "test",
+      "drive_file_id": "1IMLGCJDHYcHZkp4bWo_CLDcuWDk-QYtg",
+      "size_bytes": 8861860
+    },
+    {
+      "subject_id": "BraTS20_Training_077",
+      "collection": "test",
+      "drive_file_id": "19MxX8iv4sTW1sbLYzAaxmQM0dYpTfUpt",
+      "size_bytes": 7700897
+    },
+    {
+      "subject_id": "BraTS20_Training_098",
+      "collection": "test",
+      "drive_file_id": "1c9-rXDyXe-WDqcgS5XDrvY4mEPscMHvu",
+      "size_bytes": 8861464
+    },
+    {
+      "subject_id": "BraTS20_Training_103",
+      "collection": "test",
+      "drive_file_id": "13SbyrZlcmeWb2z6M_nFSqnJLggcuEVq9",
+      "size_bytes": 10606871
+    },
+    {
+      "subject_id": "BraTS20_Training_106",
+      "collection": "test",
+      "drive_file_id": "1oFHvtcks-R96PX5n7oLO4g_GIRkZpl5P",
+      "size_bytes": 8327056
+    },
+    {
+      "subject_id": "BraTS20_Training_110",
+      "collection": "test",
+      "drive_file_id": "1rijIYfWyhQvm-ZDwQcaTmuCwEuMFrmMJ",
+      "size_bytes": 8101473
+    },
+    {
+      "subject_id": "BraTS20_Training_111",
+      "collection": "test",
+      "drive_file_id": "1BOZwFGzZKzmvaAk2RmVHMpyglZ-tltnY",
+      "size_bytes": 10331960
+    },
+    {
+      "subject_id": "BraTS20_Training_114",
+      "collection": "test",
+      "drive_file_id": "1WtFNhN2pAZajntHkXfum4YfQLUV9_baW",
+      "size_bytes": 10900324
+    },
+    {
+      "subject_id": "BraTS20_Training_130",
+      "collection": "test",
+      "drive_file_id": "1qboywdsmKH3hsryU5981Hyk9NpAI4MUn",
+      "size_bytes": 9151217
+    },
+    {
+      "subject_id": "BraTS20_Training_137",
+      "collection": "test",
+      "drive_file_id": "1d3P3XDt9XtP5DewncEahaPibMOe_5PsI",
+      "size_bytes": 10129562
+    },
+    {
+      "subject_id": "BraTS20_Training_138",
+      "collection": "test",
+      "drive_file_id": "1hcbPCx8_jRm_-cQu2n7R8PswVEHe6VUQ",
+      "size_bytes": 7691813
+    },
+    {
+      "subject_id": "BraTS20_Training_140",
+      "collection": "test",
+      "drive_file_id": "1LuF9K1O4YD-fNyguey90vksJmIeBNLLx",
+      "size_bytes": 8399670
+    },
+    {
+      "subject_id": "BraTS20_Training_142",
+      "collection": "test",
+      "drive_file_id": "1lOkQ0lUbYifHN-pwhMb5EJvOX9Tzfy7T",
+      "size_bytes": 9191101
+    },
+    {
+      "subject_id": "BraTS20_Training_161",
+      "collection": "test",
+      "drive_file_id": "15Wot8203LjNLFljf00T5pr2SRhkXd5hT",
+      "size_bytes": 9460748
+    },
+    {
+      "subject_id": "BraTS20_Training_164",
+      "collection": "test",
+      "drive_file_id": "17ec0IS-byOhqVAzeuKGBCDDPoO_Y53O3",
+      "size_bytes": 8218166
+    },
+    {
+      "subject_id": "BraTS20_Training_176",
+      "collection": "test",
+      "drive_file_id": "1w6iCpKTtpr5--CufWEaloRj7PIWZFnCH",
+      "size_bytes": 9415048
+    },
+    {
+      "subject_id": "BraTS20_Training_183",
+      "collection": "test",
+      "drive_file_id": "1R5niz4lo9euvSQQ1UQdOAl91j4eizVm5",
+      "size_bytes": 6956363
+    },
+    {
+      "subject_id": "BraTS20_Training_191",
+      "collection": "test",
+      "drive_file_id": "1wzjPL5t7j_TnUg1ntN5n9qc0X_KD-KpC",
+      "size_bytes": 8011963
+    },
+    {
+      "subject_id": "BraTS20_Training_195",
+      "collection": "test",
+      "drive_file_id": "1zn6Z_cl_mS9PQ5bjtH2hNceyo_ZoCVTJ",
+      "size_bytes": 10676513
+    },
+    {
+      "subject_id": "BraTS20_Training_196",
+      "collection": "test",
+      "drive_file_id": "1eWVX2mBzIr7AxYZC5x7MrFEBCj_FSKd9",
+      "size_bytes": 7830975
+    },
+    {
+      "subject_id": "BraTS20_Training_209",
+      "collection": "test",
+      "drive_file_id": "1WC6aUVKv8SBXEB60nykS132UXEf7MqlK",
+      "size_bytes": 8465265
+    },
+    {
+      "subject_id": "BraTS20_Training_213",
+      "collection": "test",
+      "drive_file_id": "1GM659FN1JGMzWxrFYG0l8oT7hhw_i2ST",
+      "size_bytes": 9158528
+    },
+    {
+      "subject_id": "BraTS20_Training_238",
+      "collection": "test",
+      "drive_file_id": "1R7bp2eQ-7iV3DZTuRrHc0pNzirFM08kZ",
+      "size_bytes": 8659859
+    },
+    {
+      "subject_id": "BraTS20_Training_241",
+      "collection": "test",
+      "drive_file_id": "1rKfV7IE2-rsI3iI_DjYD94wyBXBnIkAK",
+      "size_bytes": 9270203
+    },
+    {
+      "subject_id": "BraTS20_Training_268",
+      "collection": "test",
+      "drive_file_id": "1_emqS9eaR70Ew-ZoGz0YkVW016wjdyu-",
+      "size_bytes": 7468548
+    },
+    {
+      "subject_id": "BraTS20_Training_273",
+      "collection": "test",
+      "drive_file_id": "1dybq99bPyR_XW9OM0cxEFpAwqdVvauYq",
+      "size_bytes": 8178641
+    },
+    {
+      "subject_id": "BraTS20_Training_276",
+      "collection": "test",
+      "drive_file_id": "1dSYDOT0fRLasxhR8Wu2JM4oKkk1LCpgR",
+      "size_bytes": 9242327
+    },
+    {
+      "subject_id": "BraTS20_Training_280",
+      "collection": "test",
+      "drive_file_id": "118TAxdtFh6jSmTMXhUnS3CCm_nIntr02",
+      "size_bytes": 9104661
+    },
+    {
+      "subject_id": "BraTS20_Training_287",
+      "collection": "test",
+      "drive_file_id": "1eRMZX0lyNG5qw3N2Alc6TILKYgX_Nano",
+      "size_bytes": 7281620
+    },
+    {
+      "subject_id": "BraTS20_Training_288",
+      "collection": "test",
+      "drive_file_id": "1E1LfIIY5Rul1U68KwzFZtUkYSPNh2r2s",
+      "size_bytes": 10243638
+    },
+    {
+      "subject_id": "BraTS20_Training_291",
+      "collection": "test",
+      "drive_file_id": "1n_b2bmo2NziP5JdxQs6_i-fjnxQ_DhoW",
+      "size_bytes": 8279965
+    },
+    {
+      "subject_id": "BraTS20_Training_297",
+      "collection": "test",
+      "drive_file_id": "1tiKirUpstRVtII23z9XJDB9rxQgEFXvO",
+      "size_bytes": 9969001
+    },
+    {
+      "subject_id": "BraTS20_Training_301",
+      "collection": "test",
+      "drive_file_id": "1WLMXGZUUiX7E4aw3YF3Ed_lCDWZdVPuG",
+      "size_bytes": 9132106
+    },
+    {
+      "subject_id": "BraTS20_Training_304",
+      "collection": "test",
+      "drive_file_id": "1syihjyQ2s1cobVFzFOXytrtQjGbiwkfo",
+      "size_bytes": 7779710
+    },
+    {
+      "subject_id": "BraTS20_Training_314",
+      "collection": "test",
+      "drive_file_id": "1FafnJWC3mzQkM8GDq9rUB_kTH9E7Q_IJ",
+      "size_bytes": 8921120
+    },
+    {
+      "subject_id": "BraTS20_Training_315",
+      "collection": "test",
+      "drive_file_id": "162JY6xcM-6HVeVSwXCiz5hroa7LDLEAI",
+      "size_bytes": 11727645
+    },
+    {
+      "subject_id": "BraTS20_Training_317",
+      "collection": "test",
+      "drive_file_id": "1Z1hEG-tmf-FucJvsZLVnNME_B9crwFGk",
+      "size_bytes": 8926842
+    },
+    {
+      "subject_id": "BraTS20_Training_318",
+      "collection": "test",
+      "drive_file_id": "13l0ZP78ztba-P31EfM6kF6G0Vvpr6TXQ",
+      "size_bytes": 9351303
+    },
+    {
+      "subject_id": "BraTS20_Training_321",
+      "collection": "test",
+      "drive_file_id": "18YQtx6WZmeXKrSwhwh6fZQo8WZNHuWb7",
+      "size_bytes": 8560881
+    },
+    {
+      "subject_id": "BraTS20_Training_334",
+      "collection": "test",
+      "drive_file_id": "1EPUxmswFBqMX3hENn6qA4UUReuWlcZze",
+      "size_bytes": 10505971
+    },
+    {
+      "subject_id": "BraTS20_Training_343",
+      "collection": "test",
+      "drive_file_id": "1GwI8_94MbkboG20CqOLiFIpFOoRhlIhE",
+      "size_bytes": 18506398
+    },
+    {
+      "subject_id": "BraTS20_Training_356",
+      "collection": "test",
+      "drive_file_id": "18VMtFwIz6iUKKvNpQyXH-V91332B_ekN",
+      "size_bytes": 14001638
+    },
+    {
+      "subject_id": "BraTS20_Training_360",
+      "collection": "test",
+      "drive_file_id": "1asExvjvQPaQoFfF06U-jvplhuJjurAgC",
+      "size_bytes": 12883857
+    },
+    {
+      "subject_id": "BraTS20_Validation_001",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_002",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_003",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_004",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_005",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_006",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_007",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_008",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_009",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_010",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_011",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_012",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_013",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_014",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_015",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_016",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_017",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_018",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_019",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_020",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_021",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_022",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_023",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_024",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_025",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_026",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_027",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_028",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_029",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_030",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_031",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_032",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_033",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_034",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_035",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_036",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_037",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_038",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_039",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_040",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_041",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_042",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_043",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_044",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_045",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_046",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_047",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_048",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_049",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_050",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_051",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_052",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_053",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_054",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_055",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_056",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_057",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_058",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_059",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_060",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_061",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_062",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_063",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_064",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_065",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_066",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_067",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_068",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_069",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_070",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_071",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_072",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_073",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_074",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_075",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_076",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_077",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_078",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_079",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_080",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_081",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_082",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_083",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_084",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_085",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_086",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_087",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_088",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_089",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_090",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_091",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_092",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_093",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_094",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_095",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_096",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_097",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_098",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_099",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_100",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_101",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_102",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_103",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_104",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_105",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_106",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_107",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_108",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_109",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_110",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_111",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_112",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_113",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_114",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_115",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_116",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_117",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_118",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_119",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_120",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_121",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_122",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_123",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_124",
+      "collection": "official_validation",
+      "drive_file_id": null
+    },
+    {
+      "subject_id": "BraTS20_Validation_125",
+      "collection": "official_validation",
+      "drive_file_id": null
+    }
+  ]
+}
