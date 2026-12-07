@@ -1,10 +1,19 @@
-# Bộ code và demo BraTS2020
+# Chạy ứng dụng phân đoạn MRI BraTS2020
 
-Bộ code gồm điểm chạy `brats.py`, giao diện `app.py`, các module dữ liệu/mô hình/huấn luyện/đánh giá và test. Demo sử dụng đúng M6 Swin UNETR epoch 20 đã được chọn trước lần test cuối. Không cần train lại để chạy demo.
+Ứng dụng dùng M6 Swin UNETR epoch 20 đã huấn luyện. Không cần huấn luyện lại. Cần ba thành phần: **mã ứng dụng**, **trọng số `best.pt`** và **bốn MRI NIfTI của cùng một bệnh nhân**.
 
-## 1. Chuẩn bị môi trường
+## 1. Lấy mã và cài môi trường
 
-Dùng Python 3.12 hoặc 3.13, nên tạo môi trường riêng. Ví dụ trên Windows PowerShell:
+Bản demo nằm trên nhánh **main**. Trên Windows, mở PowerShell ở thư mục muốn lưu dự án:
+
+```powershell
+git clone https://github.com/tthanh81/brats2020-segmentation.git
+cd brats2020-segmentation
+```
+
+Mọi lệnh tiếp theo chạy trong thư mục này, nơi có `app.py` và `brats.py`.
+
+Với máy mới, dùng Python 3.12 hoặc 3.13. Ví dụ cài bản chạy CPU:
 
 ```powershell
 python -m venv .venv
@@ -13,49 +22,62 @@ python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
 python -m pip install -r requirements-demo.txt
 ```
 
-Nếu máy có GPU NVIDIA, cài bản PyTorch CUDA phù hợp thay cho bản CPU. Môi trường xác minh bản demo: Python 3.12.16, PyTorch 2.15.0+cpu, MONAI 1.6.1, einops 0.8.2. Lần huấn luyện lịch sử M6 sử dụng PyTorch 2.11.0+cu128, MONAI 1.6.1, Tesla T4. Không cam kết kết quả giống từng bit giữa CPU và CUDA/AMP.
+Với NVIDIA GPU, thay lệnh cài PyTorch CPU bằng lệnh CUDA phù hợp từ [hướng dẫn chính thức](https://pytorch.org/get-started/locally/). MONAI được cố định ở 1.6.1. Mỗi lần mở PowerShell mới, chuyển vào thư mục dự án và kích hoạt lại `.venv`; không cài lại thư viện mỗi lần. Nếu PowerShell chặn script kích hoạt, có thể dùng trực tiếp `.\.venv\Scripts\python.exe` thay cho `python` trong các lệnh dưới đây.
 
-## 2. Checkpoint và dữ liệu demo
+## 2. Tải trọng số và chuẩn bị MRI
 
-Đặt checkpoint tại `checkpoints/m6_epoch20/best.pt`. Checkpoint không nằm trong Git. Nguồn: https://www.kaggle.com/datasets/tthanhh811/brats2020-m6-epoch20-seed42 (riêng tư, cần quyền chủ sở hữu).
+### Bước 1: Tải trọng số M6 từ GitHub
 
-SHA256 được kiểm tra trước khi nạp:
+```powershell
+python scripts/prepare_demo.py --checkpoint-only
+```
+
+Lệnh tải từ [GitHub Releases - M6 demo v1](https://github.com/tthanh81/brats2020-segmentation/releases/tag/m6-demo-v1), kiểm tra SHA256 và đặt đúng vị trí:
+
+```text
+checkpoints/m6_epoch20/best.pt
+```
+
+Không cần tài khoản Kaggle để tải trọng số. Có thể [tải thủ công best.pt](https://github.com/tthanh81/brats2020-segmentation/releases/download/m6-demo-v1/best.pt), tạo thư mục `checkpoints/m6_epoch20` trong dự án rồi chép tệp vào đó. Tệp gốc có kích thước **196.204.401 byte**, được cung cấp qua Release để không đưa tệp lớn vào lịch sử Git.
+
+SHA256 là mã kiểm tra tệp, **không phải lệnh cần nhập**:
 
 ```text
 02a2930122c3994fa72342921c719f1f001d540f4fb2e106fe293607ed527421
 ```
 
-Hai ca mẫu:
+### Bước 2: Chuẩn bị bốn MRI
 
-| Thư mục | Vai trò | Nhãn tham chiếu |
-|---|---|---|
-| `data/demo/BraTS20_Training_002` | Một ca thuộc 55 ca validation nội bộ | Có `*_seg.nii` |
-| `data/demo/BraTS20_Validation_001` | Một ca validation chính thức chưa có nhãn trong bản Kaggle | Không có |
-
-Mỗi thư mục chứa cùng tiền tố bệnh nhân và bốn hậu tố `_t1.nii`, `_t1ce.nii`, `_t2.nii`, `_flair.nii`; cũng nhận `.nii.gz`. Chỉ một bệnh nhân trong mỗi thư mục. File `_seg.nii` là tùy chọn. Demo kiểm tra đủ kênh, cùng tiền tố, shape/affine khớp, voxel 1 mm và dữ liệu hữu hạn. MRI phải có sẵn các bước đồng đăng ký/loại sọ như BraTS; demo không tự xử lý MRI lâm sàng thô, không nhận JPG/PNG làm đầu vào mô hình.
-
-Tải hai ca mẫu từ bộ BraTS công khai bằng client chính thức:
+Để tải hai ca mẫu từ [bản BraTS2020 gốc trên Kaggle](https://www.kaggle.com/datasets/awsaf49/brats20-dataset-training-validation):
 
 ```powershell
 python scripts/prepare_demo.py
 ```
 
-Nếu đã xác thực Kaggle và có quyền truy cập checkpoint riêng tư:
+Hoặc dùng `python scripts/prepare_demo.py --include-checkpoint` để tải cả MRI mẫu và trọng số. Việc truy cập dữ liệu MRI tuân theo quyền và điều kiện của bản phân phối BraTS/Kaggle; nếu dịch vụ yêu cầu xác thực, xem [hướng dẫn KaggleHub](https://github.com/Kaggle/kagglehub#authenticate). Không đưa khóa API vào mã nguồn hay Git.
 
-```powershell
-python scripts/prepare_demo.py --include-checkpoint
-```
+| Thư mục sau khi tải | Vai trò | Ground truth |
+|---|---|---|
+| `data/demo/BraTS20_Training_002` | Ca thuộc 55 ca validation nội bộ | Có `*_seg.nii` |
+| `data/demo/BraTS20_Validation_001` | Ca validation chính thức | Không có |
 
-Hoặc giải nén gói tài nguyên riêng tư đi kèm vào thư mục repo để có sẵn checkpoint, hai ca mẫu, notebook gốc và kết quả chạy thử. Không đưa gói tài nguyên này lên repo công khai.
+Có thể dùng MRI sẵn có thay cho hai ca mẫu. Một thư mục chỉ chứa một bệnh nhân, với bốn hậu tố `_t1.nii`, `_t1ce.nii`, `_t2.nii`, `_flair.nii`; cũng nhận `.nii.gz`. `_seg.nii` là tùy chọn, chỉ dùng đối chiếu sau dự đoán. App kiểm tra đủ kênh, cùng mã bệnh nhân, shape/affine khớp, voxel 1 mm và dữ liệu hữu hạn. Đầu vào là MRI BraTS đã đồng đăng ký/loại sọ; app không tự xử lý MRI lâm sàng thô và không nhận JPG/PNG thay cho bốn volume.
 
 ## 3. Kiểm tra và chạy giao diện
 
+Chạy lệnh kiểm tra trước:
+
 ```powershell
 python brats.py verify --checkpoint checkpoints/m6_epoch20/best.pt
+```
+
+Kết quả phải có `"status": "PASS"` và `"strict_load": true`. Nếu thiếu tệp, quay lại bước tải trọng số; nếu sai SHA256, lấy lại đúng tệp từ Release. Sau đó khởi động app:
+
+```powershell
 python -m streamlit run app.py --server.address 127.0.0.1 --browser.gatherUsageStats false
 ```
 
-Trên Windows cũng có thể chạy `start_demo.bat`. Mở địa chỉ localhost mà Streamlit in ra. Đây là ứng dụng chạy trên máy khởi động Python, không phải một website đã triển khai công khai.
+Trên Windows cũng có thể chạy `start_demo.bat`. Giữ cửa sổ PowerShell đang chạy, mở địa chỉ **Local URL** mà Streamlit in ra trong trình duyệt. Đây là ứng dụng chạy trên máy khởi động Python, không phải một website đã triển khai công khai.
 
 Chọn thư mục ca mẫu hoặc tải lên bốn NIfTI (và tùy chọn nhãn). Chọn “Chạy phân đoạn”, chờ xử lý. Giao diện hiển thị đồng thời T1, T1ce, T2 và FLAIR trên cùng một lát cắt; phía dưới là dự đoán và ground truth nếu có, chồng màu trên nền FLAIR. Một thanh trượt điều khiển đồng bộ tất cả các hình. Chuyển trục hoặc lát cắt chỉ vẽ lại kết quả đã lưu, không suy luận lại. Thay đầu vào sẽ xóa kết quả cũ để tránh trình bày nhầm.
 
@@ -76,7 +98,7 @@ Giữ ROI 96³, overlap 0.25, Gaussian blending, batch suy luận 1 và ghép đ
 
 ## 5. Mã train / validation / test
 
-`brats.py train` là wrapper mới của các module, không phải mã đã sinh ra số liệu lịch sử. Lịch sử chính xác nằm trong tám notebook gốc Kaggle, được lưu riêng trong gói tài nguyên kèm manifest SHA256. Không dùng “Run All” trên notebook lịch sử chỉ để chuẩn bị demo: có cell train, tạo Dataset hoặc test.
+`brats.py train` là wrapper mới của các module, không phải mã đã sinh ra số liệu lịch sử. Source của tám notebook lịch sử đã được cung cấp trong [archive tại Release](https://github.com/tthanh81/brats2020-segmentation/releases/download/m6-demo-v1/historical_notebooks_sources.zip), giữ nội dung từng cell và bỏ output/metadata; manifest ghi hash gốc và bản công khai. Không dùng “Run All” trên notebook lịch sử chỉ để chuẩn bị demo: có cell train, tạo Dataset hoặc test.
 
 Ví dụ tạo một lần chạy M1 MỚI (chỉ chạy khi thực sự muốn huấn luyện):
 

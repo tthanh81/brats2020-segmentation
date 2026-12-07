@@ -35,8 +35,10 @@ the M6 history records validation at 15 and 20 only. Seven-model aggregate bars
 use the existing transcribed summary CSV, not newly computed metrics.
 
 `original_source_manifest.json` records hashes of eight recovered original Kaggle
-notebooks. The original notebooks, raw MRI, checkpoint and case-level demo outputs
-are provided privately with the demo assets, not in this public code release.
+notebooks. The original notebook files remain in the project backup. Public notebook cell-source
+copies with outputs/metadata removed and the frozen M6 checkpoint are now available
+in GitHub Releases; see ../../docs/RESOURCES_VI.md. MRI data remain at the original
+BraTS distribution.
 
 No training, model selection, threshold change or test-driven tuning was performed
 during this packaging task.
