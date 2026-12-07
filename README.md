@@ -2,7 +2,7 @@
 
 ## Chạy ứng dụng minh họa M6
 
-Ứng dụng có hai chế độ: **Xem kết quả có sẵn** (không cần GPU/trọng số) và **Chạy MRI mới**. Danh sách gồm 56 gói test đã xuất; chỉ tải bệnh nhân được chọn và lưu đệm. 125 ca validation chính thức được ghi rõ **chưa có gói dự đoán** trong danh sách hiện tại, không được coi là đã suy luận. Xem [hướng dẫn xem kết quả](docs/SAVED_RESULTS_VI.md).
+Ứng dụng có hai chế độ: **Xem kết quả có sẵn** (không cần GPU/trọng số) và **Chạy MRI mới**. Danh sách gồm 56 gói test đã xuất; chỉ tải bệnh nhân được chọn và lưu đệm. Xem [hướng dẫn xem kết quả](docs/SAVED_RESULTS_VI.md).
 
 Bản demo đã được tích hợp vào **nhánh `main`**. Điểm bắt đầu là [hướng dẫn chạy từng bước](docs/DEMO_VI.md) và [bản đồ tài nguyên dự án](docs/RESOURCES_VI.md).
 

@@ -15,14 +15,13 @@ Chọn **Xem kết quả có sẵn**. Muốn dự đoán MRI mới, chọn **Ch�
 
 ## Ba cách mở
 
-1. **Danh sách có sẵn:** chọn bộ dữ liệu, mã bệnh nhân rồi bấm **Mở kết quả**. Chỉ gói được chọn mới tải từ Drive, lưu tại `outputs/saved_cache/`; lần mở sau dùng bản lưu. Cần Internet lần đầu và nguồn Drive cho phép tải. Nếu Drive yêu cầu quyền hoặc giới hạn lượt tải, dùng hai cách dưới; ứng dụng không tự đăng nhập hay thay quyền chia sẻ.
+1. **Danh sách có sẵn:** chọn mã bệnh nhân rồi bấm **Mở kết quả**. Chỉ gói được chọn mới tải từ Drive, lưu tại `outputs/saved_cache/`; lần mở sau dùng bản lưu. Cần Internet lần đầu và nguồn Drive cho phép tải. Nếu Drive yêu cầu quyền hoặc giới hạn lượt tải, dùng hai cách dưới; ứng dụng không tự đăng nhập hay thay quyền chia sẻ.
 2. **Gói ZIP trên máy:** tải lên một gói bệnh nhân đã xuất đầy đủ. Không phải ZIP chỉ có `prediction.nii.gz`.
 3. **Thư mục trên máy chủ:** đặt các ZIP tại một thư mục trên **máy chạy Streamlit**, nhập đường dẫn rồi chọn bệnh nhân. Không cần chọn lại bốn MRI riêng lẻ. Khi app chạy trên máy chủ dùng chung, người xem chỉ cần trình duyệt; gói nằm phía máy chủ.
 
 ## Dữ liệu hiện có
 
 - **56 ca test nội bộ:** danh mục khớp đúng `splits/split_manifest_seed42.csv`. Các gói từ [Drive của nhóm](https://drive.google.com/drive/folders/1ajj7O_UddBLbOVFSyPiN2nyzvHU6a0GS) chứa bốn MRI, Ground truth, mask và `summary.json`. Điểm hiển thị lấy từ **lần xuất mask**, không thay thế lần test gốc trong báo cáo.
-- **125 ca validation chính thức không nhãn:** hiện chưa có gói dự đoán trong danh mục. Nút mở từ danh sách bị khóa, không tạo kết quả giả. Nếu nhóm đã có sản phẩm suy luận, có thể mở ZIP/thư mục ngay; cập nhật `drive_file_id` và `size_bytes` của từng ca trong `resources/saved_results.json` để đưa lên danh sách. Chế độ xem không tự chạy cả 125 ca.
 - Ca không có Ground truth **không hiển thị Dice**, kể cả khi `summary.json` còn trường điểm cũ. Không suy ra độ chính xác từ ảnh dự đoán đơn thuần.
 
 ## Định dạng gói

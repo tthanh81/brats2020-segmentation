@@ -121,16 +121,13 @@ def test_viewer_opens_package_and_redraws_without_model(tmp_path):
         assert not at.exception
         next(s for s in at.selectbox if s.label=='Mặt phẳng theo trục dữ liệu').set_value('Trục 0').run()
         assert not at.exception and at.slider[0].max == 5
-    at.sidebar.selectbox[0].set_value('125 ca validation chính thức không nhãn').run()
-    assert not at.metric and not at.slider
+    assert not at.sidebar.selectbox
 
 
 def test_unlabelled_package_has_no_metrics_in_ui(tmp_path):
     from streamlit.testing.v1 import AppTest
-    make_package(tmp_path)
+    make_package(tmp_path, sid='BraTS20_Training_015', gt=False)
     at = AppTest.from_file(Path(__file__).resolve().parents[1]/'app.py',default_timeout=30).run()
-    at.sidebar.selectbox[0].set_value('125 ca validation chính thức không nhãn').run()
-    assert at.button[0].disabled
     at.sidebar.radio[1].set_value('Thư mục trên máy chủ').run()
     at.text_input[0].set_value(str(tmp_path)).run()
     at.button[0].click().run()

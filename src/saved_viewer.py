@@ -42,8 +42,8 @@ def saved_results_page():
     st.info('Chọn bệnh nhân để xem MRI và mask đã xuất. Không cần trọng số hoặc GPU; chỉ tải ca được chọn.')
     entries = read_catalog()
     with st.sidebar:
-        group = st.selectbox('Bộ dữ liệu', ['56 ca test nội bộ', '125 ca validation chính thức không nhãn'])
-        collection = 'test' if group.startswith('56') else 'official_validation'
+        st.caption('56 ca test nội bộ')
+        collection = 'test'
         source = st.radio('Nguồn kết quả', ['Danh sách có sẵn', 'Gói ZIP trên máy', 'Thư mục trên máy chủ'])
     selected = None
     if source == 'Danh sách có sẵn':
@@ -64,7 +64,7 @@ def saved_results_page():
         ready = bool(payload)
     else:
         root = st.text_input('Thư mục chứa các gói ZIP trên máy chạy app', 'outputs/saved_packages')
-        prefix = 'BraTS20_Training_' if collection == 'test' else 'BraTS20_Validation_'
+        prefix = 'BraTS20_Training_'
         packages = sorted(Path(root).glob(prefix + '*.zip')) if root else []
         package = st.selectbox('Gói kết quả', packages, format_func=lambda p: p.name) if packages else None
         if not packages:
@@ -85,10 +85,6 @@ def saved_results_page():
                 else:
                     archive = package
                 result = load_saved_package(archive, selected['subject_id'] if selected else None)
-                if collection == 'official_validation' and not result[0].subject_id.startswith('BraTS20_Validation_'):
-                    raise ValueError('Gói không thuộc validation chính thức.')
-                if collection == 'official_validation' and result[0].target is not None:
-                    raise ValueError('Danh mục validation chính thức này dành cho 125 ca không có Ground truth.')
                 if collection == 'test' and result[0].subject_id not in {e['subject_id'] for e in entries if e['collection']=='test'}:
                     raise ValueError('Gói không thuộc danh sách 56 ca test nội bộ.')
                 st.session_state['saved_result'] = result
